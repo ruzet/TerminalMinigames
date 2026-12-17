@@ -1,5 +1,4 @@
-//use crate::globalfunctions;
-
+use crate::globalfunctions;
 use rand::seq::SliceRandom;
 
 fn get_formatted_hand(hand: Vec<(&str, &str)>) -> String {
@@ -8,7 +7,7 @@ fn get_formatted_hand(hand: Vec<(&str, &str)>) -> String {
     for card in &hand {
         output.push_str(card.0);
         output.push_str(card.1);
-        output.push_str(", ")
+        output.push_str(" | ")
     }
 
     output
@@ -34,6 +33,11 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    println!("Dealer's hand: {:?}", get_formatted_hand(dealer_hand));
+    let mut mystery_output = String::new();
+    mystery_output.push_str(dealer_hand[0].0);
+    mystery_output.push_str(" | ?");
+
+    println!("Dealer's hand: {:?}", mystery_output);
     println!("Your hand: {:?}", get_formatted_hand(player_hand));
+    globalfunctions::take_empty_input();
 }
