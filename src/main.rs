@@ -1,23 +1,25 @@
-pub fn clear_screen() {print!("\x1B[2J\x1B[1;1H");}
-
 // import the games
 mod tictactoe;
+mod reactiontimetest;
+mod globalfunctions;
 
 fn main() {
     loop {
         use text_io;
 
-        clear_screen();
+        globalfunctions::clear_screen();
         println!("Welcome to *Terminal Minigames*");
         println!("Insert a number for the game you'd like to play");
         println!("1. Tic-Tac-Toe");
+        println!("2. Reaction Time Test");
 
         let input: i8 = text_io::read!();
 
-        clear_screen();
+        globalfunctions::clear_screen();
     
         match input {
             1 => tictactoe::main(),
+            2 => reactiontimetest::main(),
             _ => std::process::exit(0)
         }
     }

@@ -1,4 +1,4 @@
-use crate::clear_screen;
+use crate::globalfunctions;
 
 type Board<'a> = [[&'a str; 3]; 3];
 
@@ -126,7 +126,6 @@ fn bot_move<'a>(board: &mut Board<'a>) {
 
 pub fn main() {
     use text_io;
-    use std::io::{self, Write};
     
     let row1: [&str; 3] = ["1", "2", "3"];
     let row2: [&str; 3] = ["4", "5", "6"];
@@ -135,7 +134,7 @@ pub fn main() {
     let mut turn: i32 = 1;
 
     while end_game_check(&mut board) == None {
-        clear_screen();
+        globalfunctions::clear_screen();
         print_board(board, if turn == 1 {true} else {false});
 
         if turn % 2 == 1 {
@@ -156,7 +155,7 @@ pub fn main() {
         turn += 1;
     }
 
-    clear_screen();
+    globalfunctions::clear_screen();
     print_board(board, false);
 
     if end_game_check(&mut board) == Some(0) {
@@ -169,8 +168,6 @@ pub fn main() {
         }
     }
 
-    println!("Hit ENTER to continue");
-    let _ = io::stdout().flush(); // makes sure the prompt shows up right away
-    let mut pause = String::new();
-    let _ = io::stdin().read_line(&mut pause);
+    println!("Hit ENTER to continue...");
+    globalfunctions::take_empty_input();
 }
