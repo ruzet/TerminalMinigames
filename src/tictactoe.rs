@@ -1,14 +1,26 @@
 type Board<'a> = [[&'a str; 3]; 3];
 
 fn print_board(board: Board, first_time: bool) {
-    for (i, row) in board.iter().enumerate() {
-        for (i, tile) in row.iter().enumerate() {
-            if first_time {print!("{tile}")} else {print!("-")};
-            if *tile != "o" && *tile != "x" {
-                if i != 2 {print!("|")} else {print!("\n")}
+    for (row_id, row) in board.iter().enumerate() {
+        for (column_id, tile) in row.iter().enumerate() {
+            if first_time || *tile == "o" || *tile == "x" {
+                print!("{tile}")
+            } else {
+                print!("-")
             };
+
+            if column_id != 2 {
+                print!("|")
+            } else {
+                print!("\n")
+            }
         }
-        if i != 2 {println!("-----")} else {print!("\n")};
+
+        if row_id != 2 {
+            println!("-----")
+        } else {
+            print!("\n")
+        };
     }
 }
 
@@ -33,5 +45,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     //print_board(board, true);
     make_move("x", 3, &mut board);
+    make_move("x", 5, &mut board);
+    make_move("x", 7, &mut board);
     print_board(board, false);
 }
