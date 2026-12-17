@@ -30,7 +30,7 @@ fn print_board(board: Board, first_time: bool) {
     }
 }
 
-fn winner_check<'a>(board: &mut Board<'a>) -> &str {
+fn winner_check<'a>(board: &mut Board<'a>) -> &'a str {
     let moves: [&str; 2] = ["x", "o"];
 
     for move_type in moves {
@@ -111,6 +111,10 @@ fn bot_move<'a>(board: &mut Board<'a>) {
             }
         }
     }
+
+    fn check_for_forks<'a>(board: &mut Board<'a>) {
+
+    check_row_column_monopoly(board);
 }
 
 pub fn main() {
@@ -119,16 +123,21 @@ pub fn main() {
     let row2: [&str; 3] = ["4", "5", "6"];
     let row3: [&str; 3] = ["7", "8", "9"];
     let mut board: Board = [row1, row2, row3];
-    let turn: i8 = 1;
+    let mut turn: i8 = 1;
 
-    while winner_check(&mut board) == "-" || turn <= 9 {
+    while winner_check(&mut board) == "-" && turn <= 9 {
+        clear_screen();
         print_board(board, if turn == 1 {true} else {false});
 
         if turn % 2 == 1 {
             println!("Input a number from 1-9");
             let input = text_io::read!();
             make_move("x", input, &mut board);
+        } else {
+            bot_move(&mut board);
         }
+
+        turn += 1;
     }
 
     clear_screen();
@@ -144,5 +153,5 @@ pub fn main() {
     }
 
     println!("Hit ENTER to continue");
-    text_io::read!();
+    //text_io::read!();
 }
