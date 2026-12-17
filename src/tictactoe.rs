@@ -1,3 +1,5 @@
+use crate::clear_screen;
+
 type Board<'a> = [[&'a str; 3]; 3];
 
 fn print_board(board: Board, first_time: bool) {
@@ -24,24 +26,24 @@ fn print_board(board: Board, first_time: bool) {
     }
 }
 
-fn winner_check<'a>(board: &mut Board<'a>) -> bool {
+fn winner_check<'a>(board: &mut Board<'a>) -> &str {
     let moves: [&str; 2] = ["x", "o"];
 
     for move_type in moves {
         for i in 0..3 {
             // horizontal checks
-            if board[i][0] == move_type && board[i][1] == move_type && board[i][2] == move_type {return true}
+            if board[i][0] == move_type && board[i][1] == move_type && board[i][2] == move_type {return move_type}
     
             // vertical checks
-            if board[0][i] == move_type && board[1][i] == move_type && board[2][i] == move_type {return true}
+            if board[0][i] == move_type && board[1][i] == move_type && board[2][i] == move_type {return move_type}
         }
 
         // diagonal checks
-        if board[0][0] == move_type && board[1][1] == move_type && board[2][2] == move_type {return true}
-        if board[2][0] == move_type && board[1][1] == move_type && board[2][0] == move_type {return true}
+        if board[0][0] == move_type && board[1][1] == move_type && board[2][2] == move_type {return move_type}
+        if board[2][0] == move_type && board[1][1] == move_type && board[2][0] == move_type {return move_type}
     }
 
-    false
+    "-"
 }
 
 fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
@@ -66,7 +68,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     let turn: i8 = 1;
 
-    while !winner_check(&mut board) || turn <= 9 {
+    while winner_check(&mut board) == "-" || turn <= 9 {
         print_board(board, if turn == 1 {true} else {false});
 
         if turn % 2 == 1 {
@@ -75,4 +77,19 @@ pub fn main() {
             make_move("x", input, &mut board);
         }
     }
+
+    clear_screen();
+
+    if turn > 9 {
+        println!("You tied!");
+    } else {
+        if winner_check(&mut board) == "x" {
+            println!("You won!");
+        } else {
+            println!("You lost..");
+        }
+    }
+
+    println!("Hit ENTER to continue");
+    text_io::read!();
 }
