@@ -2,6 +2,18 @@
 
 use rand::seq::SliceRandom;
 
+fn get_formatted_hand(hand: Vec<(&str, &str)>) -> String {
+    let mut output = String::new();
+    
+    for card in &hand {
+        output.push_str(card.0);
+        output.push_str(card.1);
+        output.push_str(", ")
+    }
+
+    output
+}
+
 pub fn main() {
     let suits: [&str; 4] = ["♤", "♡", "♢", "♧"];
     let ranks: [&str; 13] = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
@@ -13,7 +25,6 @@ pub fn main() {
     for suit in suits {
         for rank in ranks {
             deck.push((rank, suit));
-            println!("{}", rank.to_string() + suit)
         }
     }
 
@@ -23,6 +34,6 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    println!("Dealer's hand: {:?}", dealer_hand);
-    println!("Your hand: {:?}", dealer_hand);
+    println!("Dealer's hand: {:?}", get_formatted_hand(dealer_hand));
+    println!("Your hand: {:?}", get_formatted_hand(player_hand));
 }
