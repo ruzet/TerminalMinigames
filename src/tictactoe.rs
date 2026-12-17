@@ -85,23 +85,34 @@ fn bot_move<'a>(board: &mut Board<'a>) {
             return 0;
         }
 
-        let mut best = i32::MIN;
-
+        let mut best = if maximizing {i32::MAX} else {i32::MIN} ;
             for row in 0..3 {
                 for column in 0..3 {
                     if board[row][column] != "x" && board[row][column] != "o" {
                         let saved = board[row][column];
-                        board[row][column] = "o";
+                        board[row][column] = if maximizing {"x"} else {"o"};
 
                         let evaluation = minimax(board, false, depth + 1);
                         board[row][column] = saved;
 
-                        best = best.max(evaluation);
+                            best = if maximizing {best.min(evaluation)} else {best.max(evaluation)};
                     }
                 }
             }
 
-        0
+        best
+    }
+
+    for row in 0..3 {
+        for column in 0..3 {
+            if board[row][column] != "o" && board[row][column] != "x" {
+                let saved = board[row][column];
+                board[row][column] = "o";
+
+                minimax(board, false, 0);
+                board[row][column] = saved
+            }
+        }
     }
 }
 
