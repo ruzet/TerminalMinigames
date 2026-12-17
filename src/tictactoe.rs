@@ -30,24 +30,23 @@ fn print_board(board: Board, first_time: bool) {
     }
 }
 
-fn winner_check<'a>(board: &mut Board<'a>) -> &'a str {
-    let moves: [&str; 2] = ["x", "o"];
+fn winner_check<'a>(board: &mut Board<'a>, bot: bool) -> i16 {
+    let mut score: i16 = 0;
 
-    for move_type in moves {
-        for i in 0..3 {
-            // horizontal checks
-            if board[i][0] == move_type && board[i][1] == move_type && board[i][2] == move_type {return move_type}
+    for i in 0..3 {
+        // horizontal checks
+        if board[i][0] == "x" && board[i][1] == "x" && board[i][2] == "x" {score = -10}
     
-            // vertical checks
-            if board[0][i] == move_type && board[1][i] == move_type && board[2][i] == move_type {return move_type}
-        }
-
-        // diagonal checks
-        if board[0][0] == move_type && board[1][1] == move_type && board[2][2] == move_type {return move_type}
-        if board[2][0] == move_type && board[1][1] == move_type && board[2][0] == move_type {return move_type}
+        // vertical checks
+        if board[0][i] == "x" && board[1][i] == "x" && board[2][i] == "x" {score = -10}
     }
 
-    "-"
+    // diagonal checks
+    if board[0][0] == "x" && board[1][1] == "x" && board[2][2] == "x" {score = -10}
+    if board[2][0] == "x" && board[1][1] == "x" && board[2][0] == "x" {score = -10}
+    if bot == true {score = score * -1}
+    
+    score
 }
 
 fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
@@ -65,56 +64,9 @@ fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
 }
 
 fn bot_move<'a>(board: &mut Board<'a>) {
-    fn check_row_column_monopoly<'a>(board: &mut Board<'a>) {
-        for i in 0..3 {
-            let mut row_distribution = Distribution{exes: 0, ohs: 0};
-            let mut column_distribution = Distribution{exes: 0, ohs: 0};
+    fn minimax<'a>(board: &mut Board<'a>, maximizing: bool) {
 
-            for j in 0..3 {
-                // horizontal checks
-                if board[i][j] == "x" {
-                    row_distribution.exes += 1
-                } else if board[i][j] == "o" {
-                    row_distribution.ohs += 1
-                }
-                
-                // vertical checks
-                if board[j][i] == "x" {
-                    column_distribution.exes += 1
-                } else if board[j][i] == "o" {
-                    column_distribution.ohs += 1
-                }
-            }
-
-            // place o to block win - horizontal
-            if row_distribution.exes == 2 && row_distribution.ohs == 0 {
-                for j in 0..3 {
-                    if board[i][j] != "x" {
-                        let tile = (i * 3) + j + 1;
-                        make_move("o", tile, board);
-                        break
-                    }
-                }
-                return;
-            }
-
-            // place o to block win - vertical
-            if column_distribution.exes == 2 && column_distribution.ohs == 0 {
-                for j in 0..3 {
-                    if board[j][i] != "x" {
-                        let tile = (j * 3) + i + 1;
-                        make_move("o", tile, board);
-                        break
-                    }
-                }
-                return;
-            }
-        }
     }
-
-    fn check_for_forks<'a>(board: &mut Board<'a>) {
-
-    check_row_column_monopoly(board);
 }
 
 pub fn main() {
@@ -125,7 +77,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     let mut turn: i8 = 1;
 
-    while winner_check(&mut board) == "-" && turn <= 9 {
+    while winner_check(&mut board, false) == 0 && turn <= 9 {
         clear_screen();
         print_board(board, if turn == 1 {true} else {false});
 
@@ -145,7 +97,7 @@ pub fn main() {
     if turn > 9 {
         println!("You tied!");
     } else {
-        if winner_check(&mut board) == "x" {
+        if winner_check(&mut board, false) == 10 {
             println!("You won!");
         } else {
             println!("You lost..");
