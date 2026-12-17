@@ -30,23 +30,33 @@ fn print_board(board: Board, first_time: bool) {
     }
 }
 
-fn winner_check<'a>(board: &mut Board<'a>, bot: bool) -> i16 {
-    let mut score: i16 = 0;
+fn end_game_check<'a>(board: Board<'a>) -> Option<i16> {
+    let moves: [&str; 2] = ["x", "o"];
 
-    for i in 0..3 {
-        // horizontal checks
-        if board[i][0] == "x" && board[i][1] == "x" && board[i][2] == "x" {score = -10}
+    for move_type in moves{
+        let score = if move_type == "x" {-10} else {10};
+        for i in 0..3 {
+            // horizontal checks
+            if board[i][0] == move_type && board[i][1] == move_type && board[i][2] == move_type {return Some(score)}
     
-        // vertical checks
-        if board[0][i] == "x" && board[1][i] == "x" && board[2][i] == "x" {score = -10}
+            // vertical checks
+            if board[0][i] == move_type && board[1][i] == move_type && board[2][i] == move_type {return Some(score)}
+        }
+
+        // diagonal checks
+        if board[0][0] == move_type && board[1][1] == move_type && board[2][2] == move_type {return Some(score)}
+        if board[2][0] == move_type && board[1][1] == move_type && board[0][2] == move_type {return Some(score)}
     }
 
-    // diagonal checks
-    if board[0][0] == "x" && board[1][1] == "x" && board[2][2] == "x" {score = -10}
-    if board[2][0] == "x" && board[1][1] == "x" && board[2][0] == "x" {score = -10}
-    if bot == true {score = score * -1}
+    for row in board.iter() {
+        for tile in row.iter() {
+            if *tile != "x" && *tile != "o" {
+                return None;
+            }
+        }
+    }
     
-    score
+    Some(0)
 }
 
 fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
@@ -77,7 +87,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     let mut turn: i8 = 1;
 
-    while winner_check(&mut board, false) == 0 && turn <= 9 {
+    while end_game_check(board) != None {
         clear_screen();
         print_board(board, if turn == 1 {true} else {false});
 
@@ -94,10 +104,10 @@ pub fn main() {
 
     clear_screen();
 
-    if turn > 9 {
+    if end_game_check(board) == Some(0) {
         println!("You tied!");
     } else {
-        if winner_check(&mut board, false) == 10 {
+        if end_game_check(board) == Some(10) {
             println!("You won!");
         } else {
             println!("You lost..");
