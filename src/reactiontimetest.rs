@@ -33,10 +33,12 @@ pub fn main() {
 
         Err(_) => {
             clear_screen();
-            print!("GO!!!");
+            println!("GO!!!");
             let new_stopwatch = stopwatch::Stopwatch::start_new();
             let _ = rx.recv();
-            print!("Your reaction time is {}ms!", new_stopwatch.elapsed_ms());
+            println!("Your reaction time is {}ms!", new_stopwatch.elapsed_ms());
+            println!("Press ENTER to continue..");
+            take_empty_input();
             return
         }
     }
