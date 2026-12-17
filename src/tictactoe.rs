@@ -1,6 +1,10 @@
 use crate::clear_screen;
 
 type Board<'a> = [[&'a str; 3]; 3];
+struct Distribution{
+    exes: i8,
+    ohs: i8
+}
 
 fn print_board(board: Board, first_time: bool) {
     for (row_id, row) in board.iter().enumerate() {
@@ -57,6 +61,35 @@ fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
         return;
     } else {
         board[row][column] = move_type;
+    }
+}
+
+fn bot_move<'a>(board: &mut Board<'a>) {
+    fn check_row_column_monopoly<'a>(board: &mut Board<'a>) {
+        for i in 0..3 {
+            let mut row_distribution = Distribution{exes: 0, ohs: 0};
+            let mut column_distribution = Distribution{exes: 0, ohs: 0};
+
+            for j in 0..3 {
+                // horizontal checks
+                if board[i][j] == "x" {
+                    row_distribution.exes += 1
+                } else if board[i][j] == "o" {
+                    row_distribution.ohs += 1
+                }
+                
+                // vertical checks
+                if board[j][i] == "x" {
+                    column_distribution.exes += 1
+                } else if board[j][i] == "o" {
+                    column_distribution.ohs += 1
+                }
+            }
+
+            if row_distribution.exes == 2 && row_distribution.ohs == 0 {
+                return i
+            }
+        }
     }
 }
 
