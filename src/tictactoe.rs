@@ -1,10 +1,6 @@
 use crate::clear_screen;
 
 type Board<'a> = [[&'a str; 3]; 3];
-struct Distribution{
-    exes: i32,
-    ohs: i32
-}
 
 fn print_board(board: Board, first_time: bool) {
     for (row_id, row) in board.iter().enumerate() {
@@ -74,6 +70,8 @@ fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
 }
 
 fn bot_move<'a>(board: &mut Board<'a>) {
+    let mut best_score = i32::MIN;
+    let mut best_move = Some((0, 0));
     fn minimax<'a>(board: &mut Board<'a>, maximizing: bool, depth: i32) -> i32 {
         let score = end_game_check(board);
 
@@ -85,17 +83,17 @@ fn bot_move<'a>(board: &mut Board<'a>) {
             return 0;
         }
 
-        let mut best = if maximizing {i32::MAX} else {i32::MIN} ;
+        let mut best = if maximizing {i32::MIN} else {i32::MAX} ;
             for row in 0..3 {
                 for column in 0..3 {
                     if board[row][column] != "x" && board[row][column] != "o" {
                         let saved = board[row][column];
-                        board[row][column] = if maximizing {"x"} else {"o"};
+                        board[row][column] = if maximizing {"o"} else {"x"};
 
-                        let evaluation = minimax(board, false, depth + 1);
+                        let evaluation = minimax(board, !maximizing, depth + 1);
                         board[row][column] = saved;
 
-                            best = if maximizing {best.min(evaluation)} else {best.max(evaluation)};
+                        best = if maximizing {best.max(evaluation)} else {best.min(evaluation)};
                     }
                 }
             }
@@ -109,10 +107,19 @@ fn bot_move<'a>(board: &mut Board<'a>) {
                 let saved = board[row][column];
                 board[row][column] = "o";
 
-                minimax(board, false, 0);
-                board[row][column] = saved
+                let score = minimax(board, false, 0);
+                board[row][column] = saved;
+
+                if score > best_score {
+                    best_score = score;
+                    best_move = Some((row, column));
+                }
             }
         }
+    }
+
+    if let Some((row, column)) = best_move {
+        board[row][column] = "o";
     }
 }
 
@@ -124,7 +131,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     let mut turn: i32 = 1;
 
-    while end_game_check(&mut board) != None {
+    while end_game_check(&mut board) == None {
         clear_screen();
         print_board(board, if turn == 1 {true} else {false});
 
@@ -144,7 +151,7 @@ pub fn main() {
     if end_game_check(&mut board) == Some(0) {
         println!("You tied!");
     } else {
-        if end_game_check(&mut board) == Some(10) {
+        if end_game_check(&mut board) == Some(-10) {
             println!("You won!");
         } else {
             println!("You lost..");
