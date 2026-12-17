@@ -12,6 +12,7 @@ fn main() {
         println!("Insert a number for the game you'd like to play");
         println!("1. Tic-Tac-Toe");
         println!("2. Reaction Time Test");
+        println!("0. Exit Terminal Minigames");
 
         let input: i8 = text_io::read!();
 
