@@ -4,17 +4,21 @@ pub fn clear_screen() {print!("\x1B[2J\x1B[1;1H");}
 mod tictactoe;
 
 fn main() {
-    use text_io;
-    println!("Welcome to *Terminal Minigames*");
-    println!("Insert a number for the game you'd like to play");
-    println!("1. Tic-Tac-Toe");
+    loop {
+        use text_io;
 
-    let input: i8 = text_io::read!();
+        clear_screen();
+        println!("Welcome to *Terminal Minigames*");
+        println!("Insert a number for the game you'd like to play");
+        println!("1. Tic-Tac-Toe");
 
-    clear_screen();
+        let input: i8 = text_io::read!();
+
+        clear_screen();
     
-    match input {
-        1 => tictactoe::main(),
-        _ => std::process::exit(0)
+        match input {
+            1 => tictactoe::main(),
+            _ => std::process::exit(0)
+        }
     }
 }

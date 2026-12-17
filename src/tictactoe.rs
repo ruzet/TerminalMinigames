@@ -55,7 +55,7 @@ fn end_game_check<'a>(board: &mut Board<'a>) -> Option<i32> {
     Some(0)
 }
 
-fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
+fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) -> bool {
     if tile < 1 || tile > 9 {std::process::exit(0)}
 
     tile -= 1;
@@ -63,9 +63,10 @@ fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
     let column = tile % 3;
 
     if board[row][column] == "o" || board[row][column] == "x" {
-        return;
+        return false;
     } else {
         board[row][column] = move_type;
+        return true
     }
 }
 
@@ -125,6 +126,8 @@ fn bot_move<'a>(board: &mut Board<'a>) {
 
 pub fn main() {
     use text_io;
+    use std::io::{self, Write};
+    
     let row1: [&str; 3] = ["1", "2", "3"];
     let row2: [&str; 3] = ["4", "5", "6"];
     let row3: [&str; 3] = ["7", "8", "9"];
@@ -137,8 +140,15 @@ pub fn main() {
 
         if turn % 2 == 1 {
             println!("Input a number from 1-9");
-            let input = text_io::read!();
-            make_move("x", input, &mut board);
+            loop {
+                let input: usize = text_io::read!();
+
+                if make_move("x", input, &mut board) {
+                    break;
+                } else {
+                    println!("That square is taken or invalid. Try again");
+                }
+            }
         } else {
             bot_move(&mut board);
         }
@@ -147,6 +157,7 @@ pub fn main() {
     }
 
     clear_screen();
+    print_board(board, false);
 
     if end_game_check(&mut board) == Some(0) {
         println!("You tied!");
@@ -159,5 +170,7 @@ pub fn main() {
     }
 
     println!("Hit ENTER to continue");
-    //text_io::read!();
+    let _ = io::stdout().flush(); // makes sure the prompt shows up right away
+    let mut pause = String::new();
+    let _ = io::stdin().read_line(&mut pause);
 }
