@@ -86,8 +86,28 @@ fn bot_move<'a>(board: &mut Board<'a>) {
                 }
             }
 
+            // place o to block win - horizontal
             if row_distribution.exes == 2 && row_distribution.ohs == 0 {
-                return i
+                for j in 0..3 {
+                    if board[i][j] != "x" {
+                        let tile = (i * 3) + j + 1;
+                        make_move("o", tile, board);
+                        break
+                    }
+                }
+                return;
+            }
+
+            // place o to block win - vertical
+            if column_distribution.exes == 2 && column_distribution.ohs == 0 {
+                for j in 0..3 {
+                    if board[j][i] != "x" {
+                        let tile = (j * 3) + i + 1;
+                        make_move("o", tile, board);
+                        break
+                    }
+                }
+                return;
             }
         }
     }
