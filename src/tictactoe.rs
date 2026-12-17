@@ -133,6 +133,7 @@ pub fn main() {
     let mut board: Board = [row1, row2, row3];
     let mut turn: i32 = 1;
 
+    println!("==== Tic-Tac-Toe ====");
     while end_game_check(&mut board) == None {
         globalfunctions::clear_screen();
         print_board(board, if turn == 1 {true} else {false});

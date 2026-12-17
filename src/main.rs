@@ -8,7 +8,7 @@ fn main() {
         use text_io;
 
         globalfunctions::clear_screen();
-        println!("Welcome to *Terminal Minigames*");
+        println!("==== Welcome to *Terminal Minigames* ====");
         println!("Insert a number for the game you'd like to play");
         println!("1. Tic-Tac-Toe");
         println!("2. Reaction Time Test");
