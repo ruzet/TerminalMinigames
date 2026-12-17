@@ -24,12 +24,32 @@ fn print_board(board: Board, first_time: bool) {
     }
 }
 
+fn winner_check<'a>(board: &mut Board<'a>) -> bool {
+    let moves: [&str; 2] = ["x", "o"];
+
+    for move_type in moves {
+        for i in 0..3 {
+            // horizontal checks
+            if board[i][0] == move_type && board[i][1] == move_type && board[i][2] == move_type {return true}
+    
+            // vertical checks
+            if board[0][i] == move_type && board[1][i] == move_type && board[2][i] == move_type {return true}
+        }
+
+        // diagonal checks
+        if board[0][0] == move_type && board[1][1] == move_type && board[2][2] == move_type {return true}
+        if board[2][0] == move_type && board[1][1] == move_type && board[2][0] == move_type {return true}
+    }
+
+    false
+}
+
 fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
+    if tile < 1 || tile > 9 {std::process::exit(0)}
+
     tile -= 1;
     let row = tile / 3;
     let column = tile % 3;
-
-    println!("row is {} and column is {}", row, column);
 
     if board[row][column] == "o" || board[row][column] == "x" {
         return;
@@ -39,13 +59,20 @@ fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
 }
 
 pub fn main() {
+    use text_io;
     let row1: [&str; 3] = ["1", "2", "3"];
     let row2: [&str; 3] = ["4", "5", "6"];
     let row3: [&str; 3] = ["7", "8", "9"];
     let mut board: Board = [row1, row2, row3];
-    //print_board(board, true);
-    make_move("x", 3, &mut board);
-    make_move("x", 5, &mut board);
-    make_move("x", 7, &mut board);
-    print_board(board, false);
+    let turn: i8 = 1;
+
+    while !winner_check(&mut board) || turn <= 9 {
+        print_board(board, if turn == 1 {true} else {false});
+
+        if turn % 2 == 1 {
+            println!("Input a number from 1-9");
+            let input = text_io::read!();
+            make_move("x", input, &mut board);
+        }
+    }
 }
