@@ -4,7 +4,7 @@ fn print_board(board: Board, first_time: bool) {
     for (i, row) in board.iter().enumerate() {
         for (i, tile) in row.iter().enumerate() {
             if first_time {print!("{tile}")} else {print!("-")};
-            if *tile != "o" || *tile != "x" {
+            if *tile != "o" && *tile != "x" {
                 if i != 2 {print!("|")} else {print!("\n")}
             };
         }
@@ -13,8 +13,9 @@ fn print_board(board: Board, first_time: bool) {
 }
 
 fn make_move<'a>(move_type: &'a str, mut tile: usize, board: &mut Board<'a>) {
+    tile -= 1;
     let row = tile / 3;
-    let column = (tile - 1) % 3;
+    let column = tile % 3;
 
     println!("row is {} and column is {}", row, column);
 
