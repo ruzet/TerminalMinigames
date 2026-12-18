@@ -15,7 +15,7 @@ fn get_formatted_hand(hand: &Vec<(&str, &str)>) -> String {
     output
 }
 
-fn get_mystery_output(hand: Vec<(&str, &str)>) -> String {
+fn get_mystery_output(hand: &Vec<(&str, &str)>) -> String {
     let mut mystery_output = String::new();
     mystery_output.push_str(hand[0].0);
     mystery_output.push_str(hand[0].1);
@@ -24,10 +24,10 @@ fn get_mystery_output(hand: Vec<(&str, &str)>) -> String {
     mystery_output
 }
 
-fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
+fn get_hand_value(hand: &Vec<(&str, &str)>) -> i8 {
     let mut output = 0;
 
-    for card in &hand {
+    for card in hand {
         let card_value: i8 = match card.0 {
             "A" => 0,
             "K" => 10,
@@ -39,7 +39,7 @@ fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
         output += card_value;
     }
 
-    for card in &hand {
+    for card in hand {
         if card.0 == "A" {
             if output + 11 > 21 {
                 output += 1;
@@ -52,12 +52,38 @@ fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
     output
 }
 
-fn hit() {
+fn end_game_check(player_hand: &Vec<(&str, &str)>, dealer_hand: &Vec<(&str, &str)>, player_stood: bool) -> i8 {
+    let player_value = get_hand_value(player_hand);
+    let dealer_value = get_hand_value(dealer_hand);
 
-}
-
-fn stand() {
-
+    if player_value > 21 {
+        if dealer_value > 21 {
+            // both bust - tie
+            return 3
+        } else {
+            // player bust - lose
+            return 2
+        }
+    } else {
+        if player_stood == true {
+            if dealer_value > 21 {
+                // dealer bust - win
+                return 1
+            } else if dealer_value > player_value {
+                // dealer is higher - lose
+                return 2
+            } else if dealer_value == player_value {
+                // dealer == player - tie
+                return 3
+            } else {
+                // player is higher - win
+                return 1
+            }
+        } else {
+            // player is still in - no winner
+            return 0
+        }
+    }
 }
 
 pub fn main() {
@@ -68,6 +94,7 @@ pub fn main() {
     let mut deck: Vec<(&str, &str)> = Vec::with_capacity(52);
     let mut dealer_hand: Vec<(&str, &str)> = Vec::new();
     let mut player_hand: Vec<(&str, &str)> = Vec::new();
+    let mut player_stood: bool = false;
 
     for suit in suits {
         for rank in ranks {
@@ -81,23 +108,26 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    println!("Dealer's hand: {:?}", get_mystery_output(dealer_hand));
+    println!("Dealer's hand: {:?}", get_mystery_output(&dealer_hand));
     println!("Your hand: {:?}", get_formatted_hand(&player_hand));
     println!("----------------------------");
     println!("Do you want to:");
     println!("1. Hit");
     println!("2. Stand");
 
+    while end_game_check(&player_hand, &dealer_hand, player_stood) != 0 {
+        
+    }
     loop {
         let input: i8 = text_io::read!();
 
         match input {
             1 => {
-                hit();
+                player_hand.push(deck.pop().unwrap());
                 break
             },
             2 => {
-                stand();
+                //stand();
                 break
             }
             _ => {println!("That's not a valid input. Try again")}
