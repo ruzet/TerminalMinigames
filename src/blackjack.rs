@@ -4,12 +4,14 @@ use rand::seq::SliceRandom;
 fn get_formatted_hand(hand: &Vec<(&str, &str)>) -> String {
     let mut output = String::new();
     let mut i = 0;
-    
+
     for card in hand {
         i += 1;
         output.push_str(card.0);
         output.push_str(card.1);
-        if i != hand.len() {output.push_str(" | ")}
+        if i != hand.len() {
+            output.push_str(" | ")
+        }
     }
 
     output
@@ -33,7 +35,7 @@ fn get_hand_value(hand: &Vec<(&str, &str)>) -> i8 {
             "K" => 10,
             "Q" => 10,
             "J" => 10,
-            _ => card.0.parse::<i8>().expect("idfk")
+            _ => card.0.parse::<i8>().expect("idfk"),
         };
 
         output += card_value;
@@ -59,37 +61,43 @@ fn end_game_check(player_hand: &Vec<(&str, &str)>, dealer_hand: &Vec<(&str, &str
     if player_value > 21 {
         if dealer_value > 21 {
             // both bust - tie
-            return 3
+            return 3;
         } else {
             // player bust - lose
-            return 2
+            return 2;
         }
     } else {
         if player_stood == true {
             if dealer_value > 21 {
                 // dealer bust - win
-                return 1
+                return 1;
             } else if dealer_value > player_value {
                 // dealer is higher - lose
-                return 2
+                return 2;
             } else if dealer_value == player_value {
                 // dealer == player - tie
-                return 3
+                return 3;
             } else {
                 // player is higher - win
-                return 1
+                return 1;
             }
         } else {
             // player is still in - no winner
-            return 0
+            return 0;
         }
+    }
+}
+
+fn stand<'a>(deck: &mut Vec<(&'a str, &'a str)>, dealer_hand: &mut Vec<(&'a str, &'a str)>) {
+    while get_hand_value(dealer_hand) < 17 {
+        dealer_hand.push(deck.pop().unwrap());
     }
 }
 
 pub fn main() {
     use text_io;
     let suits: [&str; 4] = ["♤", "♡", "♢", "♧"];
-    let ranks: [&str; 13] = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+    let ranks: [&str; 13] = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K",];
 
     let mut deck: Vec<(&str, &str)> = Vec::with_capacity(52);
     let mut dealer_hand: Vec<(&str, &str)> = Vec::new();
@@ -108,31 +116,49 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    println!("Dealer's hand: {:?}", get_mystery_output(&dealer_hand));
-    println!("Your hand: {:?}", get_formatted_hand(&player_hand));
-    println!("----------------------------");
-    println!("Do you want to:");
-    println!("1. Hit");
-    println!("2. Stand");
-
     while end_game_check(&player_hand, &dealer_hand, player_stood) != 0 {
-        
-    }
-    loop {
-        let input: i8 = text_io::read!();
+        println!("Dealer's hand: {:?}", get_mystery_output(&dealer_hand));
+        println!("Your hand: {:?}", get_formatted_hand(&player_hand));
+        println!("----------------------------");
+        println!("Do you want to:");
+        println!("1. Hit");
+        println!("2. Stand");
 
-        match input {
-            1 => {
-                player_hand.push(deck.pop().unwrap());
-                break
-            },
-            2 => {
-                //stand();
-                break
+        loop {
+            let input: i8 = text_io::read!();
+
+            match input {
+                1 => {
+                    player_hand.push(deck.pop().unwrap());
+                    break;
+                }
+                2 => {
+                    player_stood = true;
+                    stand(&mut deck, &mut dealer_hand);
+                    break;
+                }
+                _ => {
+                    println!("That's not a valid input. Try again")
+                }
             }
-            _ => {println!("That's not a valid input. Try again")}
         }
     }
+
+    globalfunctions::clear_screen();
+    let end_game_value = end_game_check(&player_hand, &dealer_hand, player_stood);
+    println!("Dealer's hand: {:?}", get_formatted_hand(&dealer_hand));
+    println!("Your hand: {:?}", get_formatted_hand(&player_hand));
+    println!("----------------------------");
+
+    if end_game_value == 1 {
+        println!("You won!");
+    } else if end_game_value == 2 {
+        println!("You lose..")
+    } else if end_game_value == 3 {
+        println!("You tied!")
+    }
+
+    println!("Press ENTER to continue..");
 
     globalfunctions::take_empty_input();
 }
