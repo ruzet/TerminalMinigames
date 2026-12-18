@@ -3,11 +3,13 @@ use rand::seq::SliceRandom;
 
 fn get_formatted_hand(hand: Vec<(&str, &str)>) -> String {
     let mut output = String::new();
+    let mut i = 0;
     
     for card in &hand {
+        i += 1;
         output.push_str(card.0);
         output.push_str(card.1);
-        output.push_str(" | ")
+        if i != hand.len() {output.push_str(" | ")}
     }
 
     output
@@ -35,6 +37,7 @@ pub fn main() {
 
     let mut mystery_output = String::new();
     mystery_output.push_str(dealer_hand[0].0);
+    mystery_output.push_str(dealer_hand[0].1);
     mystery_output.push_str(" | ?");
 
     println!("Dealer's hand: {:?}", mystery_output);
