@@ -2,6 +2,7 @@
 mod tictactoe;
 mod reactiontimetest;
 mod blackjack;
+mod numberguesser;
 mod globalfunctions;
 
 fn main() {
@@ -13,9 +14,10 @@ fn main() {
         println!("Insert a number for the game you'd like to play\n");
         println!("== Games ==");
         println!("1. Tic-Tac-Toe");
-        println!("2. Blackjack\n");
+        println!("2. Blackjack");
+        println!("3. Number Guesser\n");
         println!("== Other ==");
-        println!("3. Reaction Time Test");
+        println!("4. Reaction Time Test");
         println!("0. Exit Terminal Minigames");
 
         let input: i8 = text_io::read!();
@@ -24,7 +26,8 @@ fn main() {
         match input {
             1 => tictactoe::main(),
             2 => blackjack::main(),
-            3 => reactiontimetest::main(),
+            3 => numberguesser::main(),
+            4 => reactiontimetest::main(),
             _ => std::process::exit(0)
         }
     }
