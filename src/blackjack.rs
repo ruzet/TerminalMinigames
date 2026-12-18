@@ -116,9 +116,10 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    while end_game_check(&player_hand, &dealer_hand, player_stood) != 0 {
-        println!("Dealer's hand: {:?}", get_mystery_output(&dealer_hand));
-        println!("Your hand: {:?}", get_formatted_hand(&player_hand));
+    while end_game_check(&player_hand, &dealer_hand, player_stood) == 0 {
+        globalfunctions::clear_screen();
+        println!("Dealer's hand: {:?} | [?]", get_mystery_output(&dealer_hand));
+        println!("Your hand: {:?} | [{}]", get_formatted_hand(&player_hand), get_hand_value(&player_hand));
         println!("----------------------------");
         println!("Do you want to:");
         println!("1. Hit");
@@ -146,8 +147,8 @@ pub fn main() {
 
     globalfunctions::clear_screen();
     let end_game_value = end_game_check(&player_hand, &dealer_hand, player_stood);
-    println!("Dealer's hand: {:?}", get_formatted_hand(&dealer_hand));
-    println!("Your hand: {:?}", get_formatted_hand(&player_hand));
+    println!("Dealer's hand: {:?} | [{}]", get_formatted_hand(&dealer_hand), get_hand_value(&dealer_hand));
+    println!("Your hand: {:?} | [{}]", get_formatted_hand(&player_hand), get_hand_value(&player_hand));
     println!("----------------------------");
 
     if end_game_value == 1 {

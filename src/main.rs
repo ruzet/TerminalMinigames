@@ -10,10 +10,10 @@ fn main() {
 
         globalfunctions::clear_screen();
         println!("==== Welcome to *Terminal Minigames* ====");
-        println!("Insert a number for the game you'd like to play");
+        println!("Insert a number for the game you'd like to play\n");
         println!("== Games ==");
         println!("1. Tic-Tac-Toe");
-        println!("2. Blackjack");
+        println!("2. Blackjack\n");
         println!("== Other ==");
         println!("3. Reaction Time Test");
         println!("0. Exit Terminal Minigames");
