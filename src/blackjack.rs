@@ -1,11 +1,11 @@
 use crate::globalfunctions;
 use rand::seq::SliceRandom;
 
-fn get_formatted_hand(hand: Vec<(&str, &str)>) -> String {
+fn get_formatted_hand(hand: &Vec<(&str, &str)>) -> String {
     let mut output = String::new();
     let mut i = 0;
     
-    for card in &hand {
+    for card in hand {
         i += 1;
         output.push_str(card.0);
         output.push_str(card.1);
@@ -20,14 +20,24 @@ fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
 
     for card in &hand {
         let card_value: i8 = match card.0 {
-            "A" => 11,
+            "A" => 0,
             "K" => 10,
             "Q" => 10,
             "J" => 10,
             _ => card.0.parse::<i8>().expect("idfk")
         };
 
-        print!("card value is {} and perceived value is {}", card.0, card_value)
+        output += card_value;
+    }
+
+    for card in &hand {
+        if card.0 == "A" {
+            if output + 11 > 21 {
+                output += 1;
+            } else {
+                output += 11;
+            }
+        }
     }
 
     output
@@ -59,7 +69,7 @@ pub fn main() {
     mystery_output.push_str(" | ?");
 
     println!("Dealer's hand: {:?}", mystery_output);
-    println!("Your hand: {:?}", get_formatted_hand(player_hand.clone()));
+    println!("Your hand: {:?}", get_formatted_hand(&player_hand));
     println!("----------------------------");
     get_hand_value(player_hand);
 
