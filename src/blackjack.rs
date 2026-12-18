@@ -43,7 +43,16 @@ fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
     output
 }
 
+fn hit() {
+
+}
+
+fn stand() {
+
+}
+
 pub fn main() {
+    use text_io;
     let suits: [&str; 4] = ["♤", "♡", "♢", "♧"];
     let ranks: [&str; 13] = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
@@ -71,7 +80,25 @@ pub fn main() {
     println!("Dealer's hand: {:?}", mystery_output);
     println!("Your hand: {:?}", get_formatted_hand(&player_hand));
     println!("----------------------------");
-    get_hand_value(player_hand);
+    println!("Do you want to:");
+    println!("1. Hit");
+    println!("2. Stand");
+
+    loop {
+        let input: i8 = text_io::read!();
+        
+        match input {
+            1 => {
+                hit();
+                break
+            },
+            2 => {
+                stand();
+                break
+            }
+            _ => {println!("That's not a valid input. Try again")}
+        }
+    }
 
     globalfunctions::take_empty_input();
 }

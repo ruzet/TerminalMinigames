@@ -19,7 +19,6 @@ fn main() {
         println!("0. Exit Terminal Minigames");
 
         let input: i8 = text_io::read!();
-
         globalfunctions::clear_screen();
     
         match input {
