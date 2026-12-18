@@ -131,6 +131,7 @@ pub fn main() {
             match input {
                 1 => {
                     player_hand.push(deck.pop().unwrap());
+                    if get_hand_value(&player_hand) == 21 {player_stood = true}
                     break;
                 }
                 2 => {
