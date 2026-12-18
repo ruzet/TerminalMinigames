@@ -104,6 +104,8 @@ pub fn main() {
     let mut player_hand: Vec<(&str, &str)> = Vec::new();
     let mut player_stood: bool = false;
 
+    println!("==== Blackjack ====");
+
     for suit in suits {
         for rank in ranks {
             deck.push((rank, suit));
