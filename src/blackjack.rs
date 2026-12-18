@@ -15,6 +15,15 @@ fn get_formatted_hand(hand: &Vec<(&str, &str)>) -> String {
     output
 }
 
+fn get_mystery_output(hand: Vec<(&str, &str)>) -> String {
+    let mut mystery_output = String::new();
+    mystery_output.push_str(hand[0].0);
+    mystery_output.push_str(hand[0].1);
+    mystery_output.push_str(" | ?");
+
+    mystery_output
+}
+
 fn get_hand_value(hand: Vec<(&str, &str)>) -> i8 {
     let mut output = 0;
 
@@ -72,12 +81,7 @@ pub fn main() {
     dealer_hand.push(deck.pop().unwrap());
     player_hand.push(deck.pop().unwrap());
 
-    let mut mystery_output = String::new();
-    mystery_output.push_str(dealer_hand[0].0);
-    mystery_output.push_str(dealer_hand[0].1);
-    mystery_output.push_str(" | ?");
-
-    println!("Dealer's hand: {:?}", mystery_output);
+    println!("Dealer's hand: {:?}", get_mystery_output(dealer_hand));
     println!("Your hand: {:?}", get_formatted_hand(&player_hand));
     println!("----------------------------");
     println!("Do you want to:");
@@ -86,7 +90,7 @@ pub fn main() {
 
     loop {
         let input: i8 = text_io::read!();
-        
+
         match input {
             1 => {
                 hit();
