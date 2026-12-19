@@ -3,6 +3,7 @@ mod tictactoe;
 mod reactiontimetest;
 mod blackjack;
 mod numberguesser;
+mod wordscramble;
 mod globalfunctions;
 
 fn main() {
