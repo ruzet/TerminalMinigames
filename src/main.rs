@@ -16,9 +16,10 @@ fn main() {
         println!("== Games ==");
         println!("1. Tic-Tac-Toe");
         println!("2. Blackjack");
-        println!("3. Number Guesser\n");
+        println!("3. Number Guesser");
+        println!("4. Word Scramble\n");
         println!("== Other ==");
-        println!("4. Reaction Time Test");
+        println!("5. Reaction Time Test");
         println!("0. Exit Terminal Minigames");
 
         let input: i8 = text_io::read!();
@@ -28,7 +29,8 @@ fn main() {
             1 => tictactoe::main(),
             2 => blackjack::main(),
             3 => numberguesser::main(),
-            4 => reactiontimetest::main(),
+            4 => wordscramble::main(),
+            5 => reactiontimetest::main(),
             _ => std::process::exit(0)
         }
     }
