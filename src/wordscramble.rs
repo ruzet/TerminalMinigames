@@ -26,18 +26,18 @@ pub fn main() {
     let mut input = String::new();
     let mut tries = 0;
 
+    globalfunctions::clear_screen();
     println!("The scrambled word is {}", scrambled_word);
 
     while input.to_uppercase() != target_word {
-        tries += 1;
-        globalfunctions::clear_screen();
         input = text_io::read!();
 
         if input.to_uppercase() != target_word {
-            if input.to_uppercase() != "SCRAMBLE" {
+            if input.to_uppercase() == "SCRAMBLE" {
                 scrambled_word = scramble_word(target_word);
                 println!("Word Scrambled! The new scramble is {}!", scrambled_word)
             } else {
+                tries += 1;
                 println!("Not quite right. Try again");
                 println!("Hint: Type 'Scramble' in order to shuffle the letters")
             }
