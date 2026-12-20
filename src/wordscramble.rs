@@ -4,9 +4,12 @@ use crate::globalfunctions;
 fn scramble_word(target_word: &str) -> String {
     let mut output =  String::new();
     let mut word_letters: Vec<Option<char>> = Vec::new();
-    for i in 0..target_word.len() {word_letters.push(target_word.chars().nth(i));}
-    word_letters.shuffle(&mut rand::rng());
-    for letter in word_letters.iter() {output.push(letter.unwrap());}
+
+    while output != target_word {
+        for i in 0..target_word.len() {word_letters.push(target_word.chars().nth(i));}
+        word_letters.shuffle(&mut rand::rng());
+        for letter in word_letters.iter() {output.push(letter.unwrap());}
+    }
 
     output
 }
