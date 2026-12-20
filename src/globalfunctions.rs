@@ -1,4 +1,5 @@
-pub fn clear_screen() {print!("\x1B[2J\x1B[1;1H");}
+
+pub fn clear_screen() {clearscreen::clear().expect("cant clear screen or smth")}
 pub fn take_empty_input() {
     use std::io::{self, Write};
     let _ = io::stdout().flush();
