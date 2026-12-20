@@ -5,9 +5,12 @@ Maybe my next project will be a ui based rust project, idrk yet <br>
 
 <img src="Showcase.png">
 
-## Playing
+## How to Play
 Currently, this is only available for MacOS **ARM** machines <br>
 This might change in the future but it's the only platform I can reliably test on <br>
+
+If you're on MacOS ARM, then download the binary on the [release page](https://github.com/ruzet/TerminalMinigames/releases/tag/Release) and run it <br>
+You might get a warning about running it, but just hit run <br>
 
 ## Lore
 Making this project was pretty fun as I mentioned earlier <br>
